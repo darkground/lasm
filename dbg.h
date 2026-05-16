@@ -2,34 +2,29 @@
 
 #include <string>
 
-class BASSInterpreter;
+class LASMInterpreter;
 
 using Line = unsigned long long;
 
-/**
- *  @brief Debugger class for BASS Interpreter.
- *
- *  This class is included if build flag debugger is enabled.
- */
-class BASSDebugger {
-    BASSInterpreter* intr = 0;
+class LASMDebugger {
+    LASMInterpreter* intr = 0;
 
 public:
-    static BASSDebugger& get() {
-        static BASSDebugger instance;
+    static LASMDebugger& get() {
+        static LASMDebugger instance;
         return instance;
     }
 
-    static void init(BASSInterpreter* o) {
-        BASSDebugger::get().intr = o;
+    static void init(LASMInterpreter* o) {
+        LASMDebugger::get().intr = o;
     }
 
 private:
-    BASSDebugger() {}
+    LASMDebugger() {}
 
 public:
-    BASSDebugger(BASSDebugger const&) = delete;
-    void operator=(BASSDebugger const&) = delete;
+    LASMDebugger(LASMDebugger const&) = delete;
+    void operator=(LASMDebugger const&) = delete;
 
     static bool show_operator();
     static void show_mem();

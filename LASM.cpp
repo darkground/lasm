@@ -11,7 +11,7 @@
 #include <io.h>
 #endif
 
-#include "bass.h"
+#include "engine.h"
 
 static int usage(std::string usage = "") {
     if (!usage.empty())
@@ -162,7 +162,7 @@ int main(int argc, char* argv[]) {
     ifs.imbue(std::locale(std::locale(), new std::codecvt_utf8<wchar_t>));
 #endif
 
-    BASSInterpreter intr(ifs, opts);
+    LASMInterpreter intr(ifs, opts);
     try {
         intr.tokenize();
         return intr.execute();

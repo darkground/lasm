@@ -1,10 +1,10 @@
-#include "bass.h"
+#include "engine.h"
 
 #include "expr.h"
 #include "ints.h"
 #include "ops.h"
 
-void BASSInterpreter::siginth(int) {
+void LASMInterpreter::siginth(int) {
     sigint_recv.store(true);
 }
 
@@ -21,7 +21,7 @@ void BASSInterpreter::siginth(int) {
   *
   *  @returns Input stream.
   */
-std::wistream& BASSInterpreter::buf_get() {
+std::wistream& LASMInterpreter::buf_get() {
     input.get(buf_ch);
     if (buf_ch == L'\\') {
         if (!input.get(buf_ch)) throw InvalidToken(L"EOF on escape", buf_line, buf_col, 156u);
@@ -43,7 +43,7 @@ std::wistream& BASSInterpreter::buf_get() {
  *
  *  @returns EOF state.
  */
-bool BASSInterpreter::buf_peek() {
+bool LASMInterpreter::buf_peek() {
     auto x = input.peek();
     if (x == std::wistream::traits_type::eof()) return false;
     buf_ch = static_cast<wchar_t>(x);
@@ -57,7 +57,7 @@ bool BASSInterpreter::buf_peek() {
  *
  *  @returns Check result.
  */
-bool BASSInterpreter::buf_is_ws() {
+bool LASMInterpreter::buf_is_ws() {
     return buf_ch == L'\t' || buf_ch == L' ';
 }
 
@@ -68,7 +68,7 @@ bool BASSInterpreter::buf_is_ws() {
  *
  *  @returns Check result.
  */
-bool BASSInterpreter::buf_is_nl() {
+bool LASMInterpreter::buf_is_nl() {
     return buf_ch == L'\n' || buf_ch == L'\r';
 }
 
@@ -77,7 +77,7 @@ bool BASSInterpreter::buf_is_nl() {
  *
  *  This function consumes input stream, tokenizing it.
  */
-void BASSInterpreter::tokenize() {
+void LASMInterpreter::tokenize() {
     std::wstring line_ws;
     int line_count = 1;
     while (std::getline(input, line_ws)) {
@@ -167,7 +167,7 @@ void BASSInterpreter::tokenize() {
   *  @throws FrameStackException E0702 If new frame count exceeds stack frame depth.
   *  @returns Frame from stack.
   */
-Frame& BASSInterpreter::push_frame() {
+Frame& LASMInterpreter::push_frame() {
     if (frames.size() + 1 >= opts.depth) throw FrameStackException(L"Depth of frame stack exceeded", 702u);
     Frame x = frames.empty() ? Frame() : Frame(frames.top(), prog);
     frames.push(x);
@@ -181,7 +181,7 @@ Frame& BASSInterpreter::push_frame() {
  *  @throws FrameStackException E0703 If new frame count exceeds stack frame depth.
  *  @returns Frame from stack.
  */
-Frame& BASSInterpreter::push_frame(const Deqstack& dq) {
+Frame& LASMInterpreter::push_frame(const Deqstack& dq) {
     if (frames.size() + 1 >= opts.depth) throw FrameStackException(L"Depth of frame stack exceeded", 703u);
     Frame x = frames.empty() ? Frame() : Frame(frames.top(), prog, dq);
     frames.push(x);
@@ -194,7 +194,7 @@ Frame& BASSInterpreter::push_frame(const Deqstack& dq) {
  *  @throws FrameStackException E0704 If there was a single frame in stack frame.
  *  @returns Frame from stack.
  */
-Frame BASSInterpreter::pop_frame() {
+Frame LASMInterpreter::pop_frame() {
     if (frames.size() <= 1) throw FrameStackException(L"Frame stack didn't contain any frames", 704u);
     Frame f = frames.top();
     frames.pop();
@@ -214,7 +214,7 @@ Frame BASSInterpreter::pop_frame() {
   *
   *  @returns Current operation as a token, or Token::nulltk, if there isn't one.
   */
-const Token& BASSInterpreter::curr() const {
+const Token& LASMInterpreter::curr() const {
     if (op == nullptr) return Token::nulltk;
     return *op;
 }
@@ -225,7 +225,7 @@ const Token& BASSInterpreter::curr() const {
  *  @param offs Token offset.
  *  @returns Current token, or Token::nulltk, if there isn't one.
  */
-const Token& BASSInterpreter::prev(int offs) const {
+const Token& LASMInterpreter::prev(int offs) const {
     if ((prog + offs) >= tokens.size()) {
         if (tokens.empty()) return Token::nulltk;
         else return tokens.back();
@@ -238,7 +238,7 @@ const Token& BASSInterpreter::prev(int offs) const {
  *
  *  @returns String as a token, or nullptr, if there isn't one.
  */
-Token* BASSInterpreter::next() noexcept {
+Token* LASMInterpreter::next() noexcept {
     if (prog >= tokens.size()) return nullptr;
     Token* curr = &tokens.at(prog);
     prog += 1;
@@ -250,7 +250,7 @@ Token* BASSInterpreter::next() noexcept {
  *
  *  @returns Operation ptr, or nullptr, if there isn't one, or operation was not found.
  */
-Operation* BASSInterpreter::next_op() noexcept {
+Operation* LASMInterpreter::next_op() noexcept {
     if (prog >= tokens.size()) return nullptr;
     op = &tokens.at(prog);
     auto r = opset.find(op->str);
@@ -264,7 +264,7 @@ Operation* BASSInterpreter::next_op() noexcept {
  *
  *  @returns Register ptr, or nullptr, if there isn't one, or register was not found.
  */
-Register* BASSInterpreter::next_reg() noexcept {
+Register* LASMInterpreter::next_reg() noexcept {
     if (prog >= tokens.size()) return nullptr;
     Token* l = &tokens.at(prog);
     auto reg = frames.top()[l->str];
@@ -278,7 +278,7 @@ Register* BASSInterpreter::next_reg() noexcept {
  *
  *  @returns Label's progc, or std::nullopt, if label with that name was not found.
  */
-std::optional<size_t> BASSInterpreter::next_label() noexcept {
+std::optional<size_t> LASMInterpreter::next_label() noexcept {
     if (prog >= tokens.size()) return std::nullopt;
     Token* l = &tokens.at(prog);
 
@@ -293,7 +293,7 @@ std::optional<size_t> BASSInterpreter::next_label() noexcept {
  *
  *  @returns Source value in form of a cell_t, or std::nullopt, if token could not be converted to a source.
  */
-std::optional<cell_t> BASSInterpreter::next_src() noexcept {
+std::optional<cell_t> LASMInterpreter::next_src() noexcept {
     if (prog >= tokens.size()) return std::nullopt;
     Token* l = &tokens.at(prog);
 
@@ -335,7 +335,7 @@ std::optional<cell_t> BASSInterpreter::next_src() noexcept {
  *
  *  @returns Destination in form of a cell_t ptr, or nullptr, if token could not be converted to a destination.
  */
-cell_t* BASSInterpreter::next_dest() noexcept {
+cell_t* LASMInterpreter::next_dest() noexcept {
     if (prog >= tokens.size()) return nullptr;
     Token* l = &tokens.at(prog);
 
@@ -364,7 +364,7 @@ cell_t* BASSInterpreter::next_dest() noexcept {
  *
  *  @returns Integer in form of a cell_t, or std::nullopt, if token could not be converted to a cell_t.
  */
-std::optional<cell_t> BASSInterpreter::next_int() noexcept {
+std::optional<cell_t> LASMInterpreter::next_int() noexcept {
     if (prog >= tokens.size()) return std::nullopt;
     Token* l = &tokens.at(prog);
     try {
@@ -391,7 +391,7 @@ std::optional<cell_t> BASSInterpreter::next_int() noexcept {
   *  @throws UnexpectedToken E0102 Failed to convert token to a string.
   *  @returns String as a token, or nullptr, if there isn't one.
   */
-Token& BASSInterpreter::next_t() {
+Token& LASMInterpreter::next_t() {
     auto v = next();
     if (!v) throw UnexpectedToken(L"Not a STRING", prev(), 102u);
     return *v;
@@ -403,7 +403,7 @@ Token& BASSInterpreter::next_t() {
  *  @throws UnknownOperation E0001 Failed to convert token to operation.
  *  @returns Operation ptr, or nullptr, if there isn't one, or operation was not found.
  */
-Operation& BASSInterpreter::next_op_t() {
+Operation& LASMInterpreter::next_op_t() {
     auto v = next_op();
     if (!v) throw UnknownOperation(curr().str);
     return *v;
@@ -415,7 +415,7 @@ Operation& BASSInterpreter::next_op_t() {
  *  @throws UnexpectedToken E0103 Failed to convert token to a register.
  *  @returns Register ptr, or nullptr, if there isn't one, or register was not found.
  */
-Register& BASSInterpreter::next_reg_t() {
+Register& LASMInterpreter::next_reg_t() {
     auto v = next_reg();
     if (!v) throw UnexpectedToken(L"Not a REGISTER", prev(), 103u);
     return *v;
@@ -427,7 +427,7 @@ Register& BASSInterpreter::next_reg_t() {
  *  @throws UnexpectedToken E0104 Failed to convert token to a label.
  *  @returns Label's progc, or std::nullopt, if label with that name was not found.
  */
-size_t BASSInterpreter::next_label_t() {
+size_t LASMInterpreter::next_label_t() {
     auto v = next_label();
     if (!v) throw UnexpectedToken(L"Not a LABEL", prev(), 104u);
     return *v;
@@ -439,7 +439,7 @@ size_t BASSInterpreter::next_label_t() {
  *  @throws UnexpectedToken E0105 Failed to convert token to a source.
  *  @returns Source value in form of a cell_t, or std::nullopt, if token could not be converted to a source.
  */
-cell_t BASSInterpreter::next_src_t() {
+cell_t LASMInterpreter::next_src_t() {
     auto v = next_src();
     if (!v) throw UnexpectedToken(L"Not a SOURCE", prev(), 105u);
     return *v;
@@ -451,7 +451,7 @@ cell_t BASSInterpreter::next_src_t() {
  *  @throws UnexpectedToken E0106 Failed to convert token to destination.
  *  @returns Destination in form of a cell_t ptr, or nullptr, if token could not be converted to a destination.
  */
-cell_t& BASSInterpreter::next_dest_t() {
+cell_t& LASMInterpreter::next_dest_t() {
     auto v = next_dest();
     if (!v) throw UnexpectedToken(L"Not a DESTINATION", prev(), 106u);
     return *v;
@@ -463,7 +463,7 @@ cell_t& BASSInterpreter::next_dest_t() {
  *  @throws UnexpectedToken E0107 Failed to convert token to integer.
  *  @returns Integer in form of a cell_t, or std::nullopt, if token could not be converted to a cell_t.
  */
-cell_t BASSInterpreter::next_int_t() {
+cell_t LASMInterpreter::next_int_t() {
     auto v = next_int();
     if (!v) throw UnexpectedToken(L"Not an INTEGER", prev(), 107u);
     return *v;
@@ -476,7 +476,7 @@ cell_t BASSInterpreter::next_int_t() {
  *
  *  @returns Program exit code.
  */
-int BASSInterpreter::execute() {
+int LASMInterpreter::execute() {
     push_frame();
     start = std::chrono::system_clock::now();
     int res = 0;
@@ -519,7 +519,7 @@ int BASSInterpreter::execute() {
   *
   *  @param detail Dump reason to show to a user.
   */
-void BASSInterpreter::dump(const std::wstring detail) const {
+void LASMInterpreter::dump(const std::wstring detail) const {
     auto dpoint = std::chrono::system_clock::now();
     auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(dpoint - start).count();
     const Regmap& regs = frames.top().reg_view();
@@ -602,7 +602,7 @@ void BASSInterpreter::dump(const std::wstring detail) const {
  *
  *  @param e Exception to describe.
  */
-int BASSInterpreter::perror(GenericException& e) const {
+int LASMInterpreter::perror(GenericException& e) const {
     if (opts.silent) return 3;
     const Token* tk = op;
     std::wstringstream wss;
@@ -619,7 +619,7 @@ int BASSInterpreter::perror(GenericException& e) const {
  *
  *  @param e Exception to describe.
  */
-int BASSInterpreter::perror(std::exception& e) const {
+int LASMInterpreter::perror(std::exception& e) const {
     dump(L"Encountered fatal uncaught exception\nPlease report this to the developer: " + to_wstring(e.what()));
     return 4;
 }

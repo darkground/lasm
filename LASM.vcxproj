@@ -125,7 +125,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="bass.cpp" />
+    <ClCompile Include="engine.cpp" />
     <ClCompile Include="dbg.cpp" />
     <ClCompile Include="frame.cpp" />
     <ClCompile Include="LASM.cpp" />
@@ -135,7 +135,7 @@
     <ClCompile Include="util.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="bass.h" />
+    <ClInclude Include="engine.h" />
     <ClInclude Include="build.h" />
     <ClInclude Include="dbg.h" />
     <ClInclude Include="except.h" />

@@ -6,7 +6,7 @@
 #include <string>
 #include <thread>
 
-#include "bass.h"
+#include "engine.h"
 #include "except.h"
 
 /**
@@ -25,7 +25,7 @@
  *
  *  @return Exit code 0.
  */
-int int_input(BASSInterpreter* i) {
+int int_input(LASMInterpreter* i) {
     Register& offs = i->frame()[L"AX"];
     Register& lim = i->frame()[L"BX"];
     Register& of = i->frame()[L"OF"];
@@ -54,7 +54,7 @@ int int_input(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_output(BASSInterpreter* i) {
+int int_output(LASMInterpreter* i) {
     Register& offs = i->frame()[L"AX"];
     std::wstring ws = i->mem().strread(offs.read_sz());
     if (!i->options().silent) std::wcout << ws;
@@ -75,7 +75,7 @@ int int_output(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_sti(BASSInterpreter* i) {
+int int_sti(LASMInterpreter* i) {
     Register& offs = i->frame()[L"AX"];
     Register& ex = i->frame()[L"EX"];
     Register& ce = i->frame()[L"CE"];
@@ -104,7 +104,7 @@ int int_sti(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_its(BASSInterpreter* i) {
+int int_its(LASMInterpreter* i) {
     Register& offs = i->frame()[L"AX"];
     Register& value = i->frame()[L"BX"];
     std::wstring ws = std::to_wstring(value.read());
@@ -125,7 +125,7 @@ int int_its(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_strlen(BASSInterpreter* i) {
+int int_strlen(LASMInterpreter* i) {
     Register& src = i->frame()[L"AX"];
     Register& dst = i->frame()[L"EX"];
     size_t s = i->mem().strlen(dst.read_sz());
@@ -146,7 +146,7 @@ int int_strlen(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_strcat(BASSInterpreter* i) {
+int int_strcat(LASMInterpreter* i) {
     Register& src1 = i->frame()[L"AX"];
     Register& src2 = i->frame()[L"BX"];
     i->mem().strcat(src1.read_sz(), src2.read_sz());
@@ -166,7 +166,7 @@ int int_strcat(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_strcopy(BASSInterpreter* i) {
+int int_strcopy(LASMInterpreter* i) {
     Register& src1 = i->frame()[L"AX"];
     Register& src2 = i->frame()[L"BX"];
     i->mem().strcpy(src1.read_sz(), src2.read_sz());
@@ -187,7 +187,7 @@ int int_strcopy(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_strcomp(BASSInterpreter* i) {
+int int_strcomp(LASMInterpreter* i) {
     Register& src1 = i->frame()[L"AX"];
     Register& src2 = i->frame()[L"BX"];
     Register& dst = i->frame()[L"EX"];
@@ -209,7 +209,7 @@ int int_strcomp(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_strfind(BASSInterpreter* i) {
+int int_strfind(LASMInterpreter* i) {
     Register& src1 = i->frame()[L"AX"];
     Register& src2 = i->frame()[L"BX"];
     Register& dst = i->frame()[L"EX"];
@@ -231,7 +231,7 @@ int int_strfind(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_strlow(BASSInterpreter* i) {
+int int_strlow(LASMInterpreter* i) {
     Register& src1 = i->frame()[L"AX"];
     i->mem().strlower(src1.read_sz());
     return 0;
@@ -250,7 +250,7 @@ int int_strlow(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_strup(BASSInterpreter* i) {
+int int_strup(LASMInterpreter* i) {
     Register& src1 = i->frame()[L"AX"];
     i->mem().strupper(src1.read_sz());
     return 0;
@@ -273,7 +273,7 @@ int int_strup(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_readfile(BASSInterpreter* i) {
+int int_readfile(LASMInterpreter* i) {
     Register& foffs = i->frame()[L"AX"];
     Register& woffs = i->frame()[L"BX"];
     Register& lim = i->frame()[L"CX"];
@@ -315,7 +315,7 @@ int int_readfile(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_writefile(BASSInterpreter* i) {
+int int_writefile(LASMInterpreter* i) {
     if (!i->options().secure) throw SecurityViolation(L"Write file interrupt", 302u);
     Register& foffs = i->frame()[L"AX"];
     Register& roffs = i->frame()[L"BX"];
@@ -347,7 +347,7 @@ int int_writefile(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_isfile(BASSInterpreter* i) {
+int int_isfile(LASMInterpreter* i) {
     Register& foffs = i->frame()[L"AX"];
     Register& dst = i->frame()[L"EX"];
     std::wstring fn = i->mem().strread(foffs.read_sz());
@@ -370,7 +370,7 @@ int int_isfile(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_isdir(BASSInterpreter* i) {
+int int_isdir(LASMInterpreter* i) {
     Register& foffs = i->frame()[L"AX"];
     Register& dst = i->frame()[L"EX"];
     std::wstring fn = i->mem().strread(foffs.read_sz());
@@ -395,7 +395,7 @@ int int_isdir(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_movefile(BASSInterpreter* i) {
+int int_movefile(LASMInterpreter* i) {
     if (!i->options().secure) throw SecurityViolation(L"Move file interrupt", 302u);
     Register& foffs1 = i->frame()[L"AX"];
     Register& foffs2 = i->frame()[L"BX"];
@@ -426,7 +426,7 @@ int int_movefile(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_delfile(BASSInterpreter* i) {
+int int_delfile(LASMInterpreter* i) {
     if (!i->options().secure) throw SecurityViolation(L"Delete file interrupt", 302u);
     Register& foffs = i->frame()[L"AX"];
     Register& dst = i->frame()[L"EX"];
@@ -448,7 +448,7 @@ int int_delfile(BASSInterpreter* i) {
  *
  *  @return Exit code 0.
  */
-int int_sleep(BASSInterpreter* i) {
+int int_sleep(LASMInterpreter* i) {
     Register& ms = i->frame()[L"AX"];
     std::this_thread::sleep_for(std::chrono::milliseconds(ms.read()));
     return 0;
@@ -476,4 +476,4 @@ Intmap interrupt_map = {
     {17u, int_sleep}
 };
 
-Intmap BASSInterpreter::interrupts = interrupt_map;
+Intmap LASMInterpreter::interrupts = interrupt_map;

@@ -5,7 +5,7 @@
 #include <map>
 
 #include "dbg.h"
-#include "bass.h"
+#include "engine.h"
 
 const Line SRC_AROUND = 10;
 const size_t MEM_AROUND = 10;
@@ -15,15 +15,15 @@ const Line MEM_SRC_AROUND = 1;
  *  @brief Show debug view around operator.
  *  @returns If debug should end.
  */
-bool BASSDebugger::show_operator() {
-    auto& intr = BASSDebugger::get().intr;
+bool LASMDebugger::show_operator() {
+    auto& intr = LASMDebugger::get().intr;
     const Token& tk = intr->curr();
     Line init_line = tk.line;
     Line border = intr->file.size() > SRC_AROUND ? intr->file.size() - SRC_AROUND - 1 : SRC_AROUND;
     std::wstring cmd;
     while (true) {
         std::wcout << "\033[2J\033[1;1H";
-        std::wcout << "-- BASS Debugger: Source -------------------------------------- " << intr->prog << "P @ " << tk.line << "L, " << tk.col << "C" << std::endl;
+        std::wcout << "-- LASM Debugger: Source -------------------------------------- " << intr->prog << "P @ " << tk.line << "L, " << tk.col << "C" << std::endl;
         source_around(init_line, tk.line, SRC_AROUND);
         std::wcout << "-- [Enter] Advance / [?] for help ---------------------------- " << std::endl;
 
@@ -67,7 +67,7 @@ bool BASSDebugger::show_operator() {
         else if (cmd == L"help" || cmd == L"?") {
             std::wcout
                 << L"\033[2J\033[1;1H"
-                << L"-- BASS Debugger - Source viewer: help --" << std::endl
+                << L"-- LASM Debugger - Source viewer: help --" << std::endl
                 << L" q / exit - exit debugging" << std::endl
                 << L" w / w<number> - go up 1 line or specified number of lines" << std::endl
                 << L" s / s<number> - go down 1 line or specified numbers of lines" << std::endl
@@ -86,17 +86,17 @@ bool BASSDebugger::show_operator() {
 /**
  *  @brief Show debug view around memory point.
  */
-void BASSDebugger::show_mem() {
-    auto& intr = BASSDebugger::get().intr;
+void LASMDebugger::show_mem() {
+    auto& intr = LASMDebugger::get().intr;
     const Token& tk = intr->curr();
     size_t init_line = std::min(intr->memory.size(), intr->memory.ldata());
     size_t border = intr->memory.size() > MEM_AROUND ? intr->memory.size() - MEM_AROUND - 1 : MEM_AROUND;
     std::wstring cmd;
     while (true) {
         std::wcout << "\033[2J\033[1;1H";
-        std::wcout << "-- BASS Debugger: Source -------------------------------------- " << intr->prog << "P @ " << tk.line << "L, " << tk.col << "C" << std::endl;
+        std::wcout << "-- LASM Debugger: Source -------------------------------------- " << intr->prog << "P @ " << tk.line << "L, " << tk.col << "C" << std::endl;
         source_around(tk.line, tk.line, MEM_SRC_AROUND);
-        std::wcout << "-- BASS Debugger: Memory -------------------------------------- " << init_line << " / " << intr->memory.size() << "S" << std::endl;
+        std::wcout << "-- LASM Debugger: Memory -------------------------------------- " << init_line << " / " << intr->memory.size() << "S" << std::endl;
         mem_around(init_line, MEM_AROUND);
         std::wcout << "-- [q] Back to source / [?] for help ---------------------- " << std::endl;
 
@@ -131,7 +131,7 @@ void BASSDebugger::show_mem() {
         else if (cmd == L"help" || cmd == L"?") {
             std::wcout
                 << L"\033[2J\033[1;1H"
-                << L"-- BASS Debugger - Memory viewer: help --" << std::endl
+                << L"-- LASM Debugger - Memory viewer: help --" << std::endl
                 << L" q / exit - exit this viewer" << std::endl
                 << L" w / w<number> - go up 1 cell or specified numbers of cells" << std::endl
                 << L" s / s<number> - go down 1 cell or specified numbers of cells" << std::endl
@@ -146,8 +146,8 @@ void BASSDebugger::show_mem() {
 /**
  *  @brief Show debug register view.
  */
-void BASSDebugger::show_reg() {
-    auto& intr = BASSDebugger::get().intr;
+void LASMDebugger::show_reg() {
+    auto& intr = LASMDebugger::get().intr;
     const Token& tk = intr->curr();
     std::deque<Frame> frames;
     while (!intr->frames.empty()) {
@@ -159,9 +159,9 @@ void BASSDebugger::show_reg() {
     std::wstring cmd;
     while (true) {
         std::wcout << "\033[2J\033[1;1H";
-        std::wcout << "-- BASS Debugger: Source -------------------------------------- " << intr->prog << "P @ " << tk.line << "L, " << tk.col << "C" << std::endl;
+        std::wcout << "-- LASM Debugger: Source -------------------------------------- " << intr->prog << "P @ " << tk.line << "L, " << tk.col << "C" << std::endl;
         source_around(tk.line, tk.line, MEM_SRC_AROUND);
-        std::wcout << "-- BASS Debugger: Register viewer ----------------------------- " << (frame + 1) << " / " << frames.size() << "F" << std::endl;
+        std::wcout << "-- LASM Debugger: Register viewer ----------------------------- " << (frame + 1) << " / " << frames.size() << "F" << std::endl;
         Frame& f = frames[frame];
         for (auto& rv : f.reg_view()) {
             std::wcout << "{" << rv.second.name() << "} | ";
@@ -201,7 +201,7 @@ void BASSDebugger::show_reg() {
         else if (cmd == L"help" || cmd == L"?") {
             std::wcout
                 << L"\033[2J\033[1;1H"
-                << L"-- BASS Debugger - Registry viewer: help --" << std::endl
+                << L"-- LASM Debugger - Registry viewer: help --" << std::endl
                 << L" q / exit - exit this viewer" << std::endl
                 << L" w / w<number> - go up 1 frame or specified numbers of frame" << std::endl
                 << L" s / s<number> - go down 1 frame or specified numbers of frame" << std::endl
@@ -216,15 +216,15 @@ void BASSDebugger::show_reg() {
 /**
  *  @brief Show debug expression view.
  */
-void BASSDebugger::show_expr() {
-    auto& intr = BASSDebugger::get().intr;
+void LASMDebugger::show_expr() {
+    auto& intr = LASMDebugger::get().intr;
     const Token& tk = intr->curr();
     std::wstring cmd;
     while (true) {
         std::wcout << "\033[2J\033[1;1H";
-        std::wcout << "-- BASS Debugger: Source -------------------------------------- " << intr->prog << "P @ " << tk.line << "L, " << tk.col << "C" << std::endl;
+        std::wcout << "-- LASM Debugger: Source -------------------------------------- " << intr->prog << "P @ " << tk.line << "L, " << tk.col << "C" << std::endl;
         source_around(tk.line, tk.line, MEM_SRC_AROUND);
-        std::wcout << "-- BASS Debugger: Expression viewer --------------------------- " << (intr->expressions.size() + 1) << "S" << std::endl;
+        std::wcout << "-- LASM Debugger: Expression viewer --------------------------- " << (intr->expressions.size() + 1) << "S" << std::endl;
         for (auto& ex : intr->expressions) {
             std::wcout << "{" << ex.first << "} | ";
             try {
@@ -247,7 +247,7 @@ void BASSDebugger::show_expr() {
  *  @param prompt User input prompt.
  *  @returns User input.
  */
-std::wstring BASSDebugger::take_command(const std::wstring& prompt) {
+std::wstring LASMDebugger::take_command(const std::wstring& prompt) {
     std::wcout << prompt;
     std::wstring in;
     std::getline(std::wcin, in);
@@ -261,8 +261,8 @@ std::wstring BASSDebugger::take_command(const std::wstring& prompt) {
  *  @param a How much to show around viewing line.
  *  @returns Clamped line view.
  */
-Line BASSDebugger::source_around(Line l, Line c, int a) {
-    auto& intr = BASSDebugger::get().intr;
+Line LASMDebugger::source_around(Line l, Line c, int a) {
+    auto& intr = LASMDebugger::get().intr;
     Line border = intr->file.size() > a ? intr->file.size() - a : a;
     Line anchor = std::clamp(l, static_cast<Line>(a) + 1, border);
     Line max = std::clamp(anchor + a + 1, Line(0), static_cast<Line>(intr->file.size()));
@@ -284,8 +284,8 @@ Line BASSDebugger::source_around(Line l, Line c, int a) {
  *  @param a How much to show around viewing point.
  *  @returns Clamped point view.
  */
-size_t BASSDebugger::mem_around(size_t p, int a) {
-    auto& intr = BASSDebugger::get().intr;
+size_t LASMDebugger::mem_around(size_t p, int a) {
+    auto& intr = LASMDebugger::get().intr;
     size_t border = intr->memory.size() > a ? intr->memory.size() - a : a;
     size_t anchor = std::clamp(p, static_cast<size_t>(a), border);
     size_t max = std::clamp(anchor + a + 1, size_t(0), intr->memory.size());

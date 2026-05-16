@@ -17,11 +17,11 @@
 #include "util.h"
 #include "dbg.h"
 
-class BASSInterpreter;
+class LASMInterpreter;
 
-using Operation = int(*)(BASSInterpreter*);
-using Interrupt = int(*)(BASSInterpreter*);
-using Expression = cell_t(*)(BASSInterpreter*);
+using Operation = int(*)(LASMInterpreter*);
+using Interrupt = int(*)(LASMInterpreter*);
+using Expression = cell_t(*)(LASMInterpreter*);
 
 using Exprmap = std::unordered_map<std::wstring, Expression, wstring_hash, std::equal_to<>>;
 using Opmap = std::unordered_map<std::wstring, Operation, wstring_hash, std::equal_to<>>;
@@ -29,13 +29,7 @@ using Labmap = std::unordered_map<std::wstring, size_t, wstring_hash, std::equal
 using Intmap = std::unordered_map<size_t, Interrupt>;
 using LineMap = std::map<Line, std::wstring>;
 
-/**
- *  @brief Bad Assembly Interpreter primary class.
- *
- *  This class reads user-written code and executes operations based on input.
- *  User may interact with embedded memory, registers and expressions using interrupts and operations.
- */
-class BASSInterpreter {
+class LASMInterpreter {
 private:
     inline static std::atomic<bool> sigint_recv{ false };
 
@@ -106,18 +100,12 @@ public:
     void dump(const std::wstring detail = L"") const;
     int execute();
 
-    friend class BASSDebugger;
+    friend class LASMDebugger;
 
-    /**
-     *  @brief Construct new BASS Interpreter with given execution options and input.
-     *
-     *  @param input Program input.
-     *  @param opts Program execution options.
-     */
-    explicit BASSInterpreter(std::wistream& input, ExecutionOptions& opts)
+    explicit LASMInterpreter(std::wistream& input, ExecutionOptions& opts)
         : opts(opts), opset(operations), input(input), memory(opts.memory), rengine(static_cast<unsigned int>(rseed)) {
-        BASSDebugger::init(this);
-        std::signal(SIGINT, BASSInterpreter::siginth);
+        LASMDebugger::init(this);
+        std::signal(SIGINT, LASMInterpreter::siginth);
     }
 
     static Opmap operations;

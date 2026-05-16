@@ -1,7 +1,7 @@
 #pragma once
 #include <optional>
 
-#include "bass.h"
+#include "engine.h"
 #include "except.h"
 
 /**
@@ -16,10 +16,10 @@
  *
  *  @returns Interrupt exit code.
  */
-int op_int(BASSInterpreter* i) {
+int op_int(LASMInterpreter* i) {
     cell_t intop = i->next_int_t();
-    auto r = BASSInterpreter::interrupts.find(intop);
-    if (r == BASSInterpreter::interrupts.end())
+    auto r = LASMInterpreter::interrupts.find(intop);
+    if (r == LASMInterpreter::interrupts.end())
         throw UnexpectedToken(L"Not a valid interrupt", i->prev(-1), 108u);
     return (r->second)(i);
 }
@@ -37,7 +37,7 @@ int op_int(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_set(BASSInterpreter* i) {
+int op_set(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     dst = src;
@@ -56,7 +56,7 @@ int op_set(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_jmt(BASSInterpreter* i) {
+int op_jmt(LASMInterpreter* i) {
     size_t npc = i->next_label_t();
     i->pc() = npc;
     return 0;
@@ -74,7 +74,7 @@ int op_jmt(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_jez(BASSInterpreter* i) {
+int op_jez(LASMInterpreter* i) {
     size_t npc = i->next_label_t();
     Register& ce = i->frame()[L"CR"];
     if (!ce.read()) i->pc() = npc;
@@ -93,7 +93,7 @@ int op_jez(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_jnz(BASSInterpreter* i) {
+int op_jnz(LASMInterpreter* i) {
     size_t npc = i->next_label_t();
     Register& ce = i->frame()[L"CR"];
     if (ce.read()) i->pc() = npc;
@@ -113,7 +113,7 @@ int op_jnz(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_add(BASSInterpreter* i) {
+int op_add(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     dst += src;
@@ -133,7 +133,7 @@ int op_add(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_sub(BASSInterpreter* i) {
+int op_sub(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     dst -= src;
@@ -153,7 +153,7 @@ int op_sub(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_mul(BASSInterpreter* i) {
+int op_mul(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     dst *= src;
@@ -174,7 +174,7 @@ int op_mul(BASSInterpreter* i) {
  *  @throws InvalidArgument Zero division error.
  *  @returns Exit code 0.
  */
-int op_div(BASSInterpreter* i) {
+int op_div(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     if (src == 0) throw InvalidArgument(L"Zero division", i->prev(-1).str, 203u);
@@ -196,7 +196,7 @@ int op_div(BASSInterpreter* i) {
  *  @throws InvalidArgument Zero division error.
  *  @returns Exit code 0.
  */
-int op_mod(BASSInterpreter* i) {
+int op_mod(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     if (src == 0) throw InvalidArgument(L"Zero division", i->prev(-1).str, 203u);
@@ -218,7 +218,7 @@ int op_mod(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_ceq(BASSInterpreter* i) {
+int op_ceq(LASMInterpreter* i) {
     cell_t src1 = i->next_src_t();
     cell_t src2 = i->next_src_t();
     Register& ce = i->frame()[L"CR"];
@@ -240,7 +240,7 @@ int op_ceq(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_cne(BASSInterpreter* i) {
+int op_cne(LASMInterpreter* i) {
     cell_t src1 = i->next_src_t();
     cell_t src2 = i->next_src_t();
     Register& ce = i->frame()[L"CR"];
@@ -262,7 +262,7 @@ int op_cne(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_clt(BASSInterpreter* i) {
+int op_clt(LASMInterpreter* i) {
     cell_t src1 = i->next_src_t();
     cell_t src2 = i->next_src_t();
     Register& ce = i->frame()[L"CR"];
@@ -284,7 +284,7 @@ int op_clt(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_cmt(BASSInterpreter* i) {
+int op_cmt(LASMInterpreter* i) {
     cell_t src1 = i->next_src_t();
     cell_t src2 = i->next_src_t();
     Register& ce = i->frame()[L"CR"];
@@ -306,7 +306,7 @@ int op_cmt(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_cle(BASSInterpreter* i) {
+int op_cle(LASMInterpreter* i) {
     cell_t src1 = i->next_src_t();
     cell_t src2 = i->next_src_t();
     Register& ce = i->frame()[L"CR"];
@@ -328,7 +328,7 @@ int op_cle(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_cme(BASSInterpreter* i) {
+int op_cme(LASMInterpreter* i) {
     cell_t src1 = i->next_src_t();
     cell_t src2 = i->next_src_t();
     Register& ce = i->frame()[L"CR"];
@@ -347,7 +347,7 @@ int op_cme(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_hlt(BASSInterpreter* i) {
+int op_hlt(LASMInterpreter* i) {
     return static_cast<int>(i->next_src().value_or(1));
 }
 
@@ -366,7 +366,7 @@ int op_hlt(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_ddt(BASSInterpreter* i) {
+int op_ddt(LASMInterpreter* i) {
     auto src = i->next_src();
     if (src) {
         auto& str = i->next_t();
@@ -393,7 +393,7 @@ int op_ddt(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_psh(BASSInterpreter* i) {
+int op_psh(LASMInterpreter* i) {
     cell_t src = i->next_src_t();
     i->frame().push(src);
     return 0;
@@ -412,7 +412,7 @@ int op_psh(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_pop(BASSInterpreter* i) {
+int op_pop(LASMInterpreter* i) {
     Register& ce = i->frame()[L"CE"];
     auto& dst = i->next_dest_t();
     try {
@@ -437,7 +437,7 @@ int op_pop(BASSInterpreter* i) {
  *  @throws InvalidArgument Argument index is out of bounds.
  *  @returns Exit code 0.
  */
-int op_arg(BASSInterpreter* i) {
+int op_arg(LASMInterpreter* i) {
     auto& args = i->options().args;
     cell_t src = i->next_src_t();
     auto idx = static_cast<size_t>(i->next_int_t());
@@ -460,7 +460,7 @@ int op_arg(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_bor(BASSInterpreter* i) {
+int op_bor(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     dst |= src;
@@ -480,7 +480,7 @@ int op_bor(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_bnd(BASSInterpreter* i) {
+int op_bnd(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     dst &= src;
@@ -500,7 +500,7 @@ int op_bnd(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_bxr(BASSInterpreter* i) {
+int op_bxr(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     dst ^= src;
@@ -519,7 +519,7 @@ int op_bxr(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_bnt(BASSInterpreter* i) {
+int op_bnt(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     dst = ~dst;
     return 0;
@@ -538,7 +538,7 @@ int op_bnt(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_bls(BASSInterpreter* i) {
+int op_bls(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     dst <<= src;
@@ -558,7 +558,7 @@ int op_bls(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_brs(BASSInterpreter* i) {
+int op_brs(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src = i->next_src_t();
     dst >>= src;
@@ -578,7 +578,7 @@ int op_brs(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_cal(BASSInterpreter* i) {
+int op_cal(LASMInterpreter* i) {
     size_t npc = i->next_label_t();
     size_t back = i->pc();
     Deqstack stk;
@@ -602,7 +602,7 @@ int op_cal(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_ret(BASSInterpreter* i) {
+int op_ret(LASMInterpreter* i) {
     cell_t retv = i->next_src_t();
     Frame f = i->pop_frame();
     Register& fr = i->frame()[L"FR"];
@@ -623,7 +623,7 @@ int op_ret(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_rns(BASSInterpreter* i) {
+int op_rns(LASMInterpreter* i) {
     cell_t src1 = i->next_src_t();
     i->set_seed(src1);
     return 0;
@@ -643,7 +643,7 @@ int op_rns(BASSInterpreter* i) {
  *
  *  @returns Exit code 0.
  */
-int op_rng(BASSInterpreter* i) {
+int op_rng(LASMInterpreter* i) {
     auto& dst = i->next_dest_t();
     cell_t src1 = i->next_src_t();
     cell_t src2 = i->next_src_t();
@@ -668,7 +668,7 @@ int op_rng(BASSInterpreter* i) {
  *  @throws InvalidArgument If memory allocate is below or equals to zero.
  *  @returns Exit code 0.
  */
-int op_all(BASSInterpreter* i) {
+int op_all(LASMInterpreter* i) {
     cell_t src1 = i->next_src_t();
     if (src1 <= 0)
         throw InvalidArgument(L"Expected value above zero", std::to_wstring(src1), 204u);
@@ -712,4 +712,4 @@ Opmap operation_map = {
     {L"ALL", op_all}
 };
 
-Opmap BASSInterpreter::operations = operation_map;
+Opmap LASMInterpreter::operations = operation_map;

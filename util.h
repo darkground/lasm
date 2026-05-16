@@ -4,7 +4,7 @@
 #include <vector>
 
 /**
- *  @brief Execution options for BASS Interpreter.
+ *  @brief Execution options for LASM Interpreter.
  */
 struct ExecutionOptions {
     bool debugger = false;

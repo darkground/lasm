@@ -7,3 +7,4 @@ Features changed:
 - Debugger is always included
 - Profiler is not available
 - `MAJOR`, `MINOR`, `PATCH`, `MEMSZ`, `CELSZ`, `PROGC` expressions are not available
+- `Readfile`, `Writefile`, `Movefile`, `Delfile`, `Isfile`, `Isdir` interrupts are not available

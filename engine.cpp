@@ -486,7 +486,7 @@ int LASMInterpreter::execute() {
         try {
             if (x == nullptr) throw UnknownOperation(curr().str);
             else {
-                if (opts.debugger && BASSDebugger::get().show_operator()) break;
+                if (opts.debugger && LASMDebugger::get().show_operator()) break;
                 res = (*x)(this);
                 if (res) break;
             }
@@ -533,9 +533,9 @@ void LASMInterpreter::dump(const std::wstring detail) const {
 #endif
 
     std::wcout << std::endl;
-    std::wcout << "-- BASS Core Dump -----------------------------------------------" << std::endl;
+    std::wcout << "-- LASM Internal state dump -----------------------------------------------" << std::endl;
     if (!detail.empty()) std::wcout << detail << std::endl;
-    std::wcout << " * BASS Interpreter " BUILD_INFO " [4b dbg lasm_edition]" << std::endl;
+    std::wcout << " * LASM Interpreter " BUILD_INFO " [4b dbg lasm_edition]" << std::endl;
     std::wcout << " * Program execution took: " << diff << "ms" << std::endl;
     std::wcout << " * Dumped at: " << std::put_time(&lt_start, L"%d-%m-%Y %H:%M:%S") << std::endl;
     std::wcout << " * Program counter: " << prog << "/" << tokens.size() << std::endl;
@@ -594,7 +594,7 @@ void LASMInterpreter::dump(const std::wstring detail) const {
     auto end = std::chrono::system_clock::now();
     auto duration_ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - dpoint).count();
     std::wcout << " * Dump duration: " << duration_ms << "ms" << std::endl;
-    std::wcout << "-- BASS Core Dump -----------------------------------------------" << std::endl;
+    std::wcout << "-- LASM Internal state dump -----------------------------------------------" << std::endl;
 }
 
 /**

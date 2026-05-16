@@ -9,8 +9,6 @@
 using Datamap = std::map<std::wstring, size_t, std::less<>>;
 
 /**
- *  @brief Memory class for BASS Interpreter.
- *
  *  A class containing basic utility functions for operating (reading, writing) on
  *  a virtual interpreter memory.
  */

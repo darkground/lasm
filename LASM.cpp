@@ -26,7 +26,7 @@ static int help() {
     usage();
     std::cout << " Flags:" << std::endl;
     std::cout << "  -c\tContinue on error" << std::endl;
-    std::cout << "  \tSuppresses internal bass error handling." << std::endl;
+    std::cout << "  \tSuppresses internal error handling." << std::endl;
     std::cout << "  \tUsage of this is discouraged." << std::endl;
     std::cout << "  -s\tSilent mode" << std::endl;
     std::cout << "  \tDisable STDOUT output." << std::endl;

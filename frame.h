@@ -13,8 +13,6 @@ using Cellstack = std::stack<cell_t>;
 using Deqstack = std::deque<cell_t>;
 
 /**
- *  @brief Frame class for BASS Interpreter.
- *
  *  A class containing current register values and stack values.
  */
 class Frame {

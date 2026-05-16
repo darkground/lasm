@@ -6,3 +6,4 @@ Features changed:
 - Cell type is always 4 bytes
 - Debugger is always included
 - Profiler is not available
+- `MAJOR`, `MINOR`, `PATCH`, `MEMSZ`, `CELSZ`, `PROGC` expressions are not available

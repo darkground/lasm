@@ -15,9 +15,7 @@
 #include "reg.h"
 #include "token.h"
 #include "util.h"
-#ifdef DEBUGGER
 #include "dbg.h"
-#endif
 
 class BASSInterpreter;
 
@@ -29,15 +27,7 @@ using Exprmap = std::unordered_map<std::wstring, Expression, wstring_hash, std::
 using Opmap = std::unordered_map<std::wstring, Operation, wstring_hash, std::equal_to<>>;
 using Labmap = std::unordered_map<std::wstring, size_t, wstring_hash, std::equal_to<>>;
 using Intmap = std::unordered_map<size_t, Interrupt>;
-
-#ifdef PROFILER
-using ProfCallmap = std::unordered_map<std::wstring, unsigned long long>;
-using ProfTimemap = std::unordered_map<std::wstring, size_t>;
-#endif
-
-#ifdef DEBUGGER
 using LineMap = std::map<Line, std::wstring>;
-#endif
 
 /**
  *  @brief Bad Assembly Interpreter primary class.
@@ -69,15 +59,7 @@ private:
     Labmap labels;
     Memory memory;
     std::stack<Frame> frames;
-
-#ifdef PROFILER
-    ProfTimemap prof_time;
-    ProfCallmap prof_calls;
-#endif
-
-#ifdef DEBUGGER
     LineMap file;
-#endif
 
     static void siginth(int s);
     std::wistream& buf_get();
@@ -124,9 +106,7 @@ public:
     void dump(const std::wstring detail = L"") const;
     int execute();
 
-#ifdef DEBUGGER
     friend class BASSDebugger;
-#endif
 
     /**
      *  @brief Construct new BASS Interpreter with given execution options and input.
@@ -136,9 +116,7 @@ public:
      */
     explicit BASSInterpreter(std::wistream& input, ExecutionOptions& opts)
         : opts(opts), opset(operations), input(input), memory(opts.memory), rengine(static_cast<unsigned int>(rseed)) {
-#ifdef DEBUGGER
         BASSDebugger::init(this);
-#endif
         std::signal(SIGINT, BASSInterpreter::siginth);
     }
 

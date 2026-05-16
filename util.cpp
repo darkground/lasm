@@ -100,27 +100,6 @@ std::wstring to_lower(const std::wstring& input) {
 }
 
 /**
- *  @brief Get build flags.
- *
- *  This method returns build flags that this interpreter was built with
- *
- *  @return Build flags as a string.
- */
-std::string bflags() {
-    std::stringstream wss;
-    wss << "[";
-    wss << sizeof(cell_t) << "b";
-#ifdef PROFILER
-    wss << " " PROFILER;
-#endif
-#ifdef DEBUGGER
-    wss << " " DEBUGGER;
-#endif
-    wss << "]";
-    return wss.str();
-}
-
-/**
  *  @brief Cast string to specified int type.
  *
  *  Cast string to int, or throw if operation failed.

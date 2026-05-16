@@ -40,5 +40,3 @@ std::wstring wrepr(wchar_t sy);
 std::wstring to_wstring(const char* input);
 std::wstring to_upper(const std::wstring& input);
 std::wstring to_lower(const std::wstring& input);
-
-std::string bflags();

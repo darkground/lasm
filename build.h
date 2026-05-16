@@ -3,20 +3,17 @@
 #pragma region BUILD_OPTIONS
 
  // Interpreter major version. Indicates language support level.
-#define MAJOR_VERSION 3
+#define MAJOR_VERSION 1
 // Interpreter minor version. Indicates feature set support level.
-#define MINOR_VERSION 8
+#define MINOR_VERSION 0
 // Interpreter patch version. Indicates bug fix support level.
-#define PATCH_VERSION 3
+#define PATCH_VERSION 0
 
 /*
  * Interpreter Cell type.
  * This cell type is used in memory and registers.
  */
 using cell_t = int;
-
-//#define PROFILER "profiler"
-#define DEBUGGER "debugger"
 
 #pragma endregion BUILD_OPTIONS
 

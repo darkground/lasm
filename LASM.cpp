@@ -16,14 +16,13 @@
 static int usage(std::string usage = "") {
     if (!usage.empty())
         std::cout << "usage: " << usage << std::endl;
-    std::cout << "bassi.exe [-csdrb] [--input <filename>] [--memory <size>] [--depth <size>] [--compact] [--help]" << std::endl;
+    std::cout << "lasm.exe [-csdrb] [--input <filename>] [--memory <size>] [--depth <size>] [--compact] [--help]" << std::endl;
     return 1;
 }
 
 static int help() {
-    std::cout << "BASS Interpreter " BUILD_INFO " " << bflags() << std::endl;
-    std::cout << "A interpreter for Bad Assembly written in C++." << std::endl;
-    std::cout << "Courtesy of darkground (c) 2025, an invention born from pure boredom." << std::endl << std::endl;
+    std::cout << "LASM Interpreter " BUILD_INFO " [4b dbg lasm_edition]" << std::endl;
+    std::cout << "A learning assembly interpreter written in C++." << std::endl;
     usage();
     std::cout << " Flags:" << std::endl;
     std::cout << "  -c\tContinue on error" << std::endl;
@@ -35,10 +34,8 @@ static int help() {
     std::cout << "  \tMake core dump to allow for debugging." << std::endl;
     std::cout << "  -r\tRead-only mode" << std::endl;
     std::cout << "  \tAllow just read-only operations and interrupts." << std::endl;
-#ifdef DEBUGGER
     std::cout << "  -b\tDebugger" << std::endl;
     std::cout << "  \tEnable debugger." << std::endl;
-#endif
     std::cout << " Named inputs:" << std::endl;
     std::cout << "  --input" << std::endl;
     std::cout << "    <filename> string: filename for input" << std::endl;
@@ -75,12 +72,8 @@ static int flags(const char line[], ExecutionOptions& opts) {
             opts.secure = !opts.secure;
             break;
         case 'b':
-#ifdef DEBUGGER
             opts.debugger = !opts.debugger;
             break;
-#else
-            return usage(std::string("flag -b cannot be used: interpreter compiled with debugger disabled"));
-#endif
         default:
             return usage(std::string("unknown flag -") + line[i]);
         }
@@ -123,10 +116,6 @@ static int aswitch(const char name[], ExecutionOptions& opts) {
     }
     else if (sname == "--compact") {
         opts.compact = !opts.compact;
-    }
-    else if (sname == "--bwaa") {
-        std::cout << "Bwaa!" << std::endl;
-        return 1;
     }
     else return -1;
     return 0;

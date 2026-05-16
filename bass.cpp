@@ -78,7 +78,6 @@ bool BASSInterpreter::buf_is_nl() {
  *  This function consumes input stream, tokenizing it.
  */
 void BASSInterpreter::tokenize() {
-#ifdef DEBUGGER
     std::wstring line_ws;
     int line_count = 1;
     while (std::getline(input, line_ws)) {
@@ -87,7 +86,7 @@ void BASSInterpreter::tokenize() {
     }
     input.clear();
     input.seekg(0);
-#endif
+
     int ln = 1, cl = 1;
     while (buf_peek()) {
         ln = buf_line, cl = buf_col;
@@ -487,22 +486,8 @@ int BASSInterpreter::execute() {
         try {
             if (x == nullptr) throw UnknownOperation(curr().str);
             else {
-#ifdef PROFILER
-                auto start = std::chrono::system_clock::now();
-                auto& tk = curr().str;
-#endif
-#ifdef DEBUGGER
                 if (opts.debugger && BASSDebugger::get().show_operator()) break;
-#endif
                 res = (*x)(this);
-#ifdef PROFILER
-                auto end = std::chrono::system_clock::now();
-                auto duration_ms = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
-                if (x) {
-                    prof_time[tk] += duration_ms;
-                    prof_calls[tk]++;
-                }
-#endif
                 if (res) break;
             }
         }
@@ -550,7 +535,7 @@ void BASSInterpreter::dump(const std::wstring detail) const {
     std::wcout << std::endl;
     std::wcout << "-- BASS Core Dump -----------------------------------------------" << std::endl;
     if (!detail.empty()) std::wcout << detail << std::endl;
-    std::wcout << " * BASS Interpreter " BUILD_INFO " " << to_wstring(bflags().c_str()) << std::endl;
+    std::wcout << " * BASS Interpreter " BUILD_INFO " [4b dbg lasm_edition]" << std::endl;
     std::wcout << " * Program execution took: " << diff << "ms" << std::endl;
     std::wcout << " * Dumped at: " << std::put_time(&lt_start, L"%d-%m-%Y %H:%M:%S") << std::endl;
     std::wcout << " * Program counter: " << prog << "/" << tokens.size() << std::endl;
@@ -583,16 +568,6 @@ void BASSInterpreter::dump(const std::wstring detail) const {
         stk.pop();
     }
     std::wcout << std::endl;
-#ifdef PROFILER
-    std::wcout << " ! Profiler: " << std::endl;
-    for (auto& r : prof_time) {
-        const std::wstring& op = r.first;
-        const size_t& ns = r.second;
-        const unsigned long long& calls = prof_calls.at(op);
-        const double avg = ns / static_cast<double>(calls);
-        std::wcout << r.first << ": " << r.second << "ns, " << calls << "calls (" << avg << "ns avg.)" << std::endl;
-    }
-#endif
     std::wcout << " * Memory[" << memory.size() << "]:" << std::endl;
     if (opts.compact) std::wcout << " * non-zero cells are not shown" << std::endl;
     std::wcout << "Off\tValue\tHex\tRepr" << std::endl;

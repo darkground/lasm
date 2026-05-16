@@ -1,6 +1,5 @@
 #include "build.h"
 
-#ifdef DEBUGGER
 #include <iostream>
 #include <limits>
 #include <map>
@@ -302,5 +301,3 @@ size_t BASSDebugger::mem_around(size_t p, int a) {
     }
     return anchor;
 }
-
-#endif

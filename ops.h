@@ -612,50 +612,6 @@ int op_ret(LASMInterpreter* i) {
 }
 
 /**
- *  @brief RNS operator.
- *
- *  Set random seed.
- *
- *  Inputs:
- *  - [0] SOURCE Integer seed.
- *
- *  Writes: none
- *
- *  @returns Exit code 0.
- */
-int op_rns(LASMInterpreter* i) {
-    cell_t src1 = i->next_src_t();
-    i->set_seed(src1);
-    return 0;
-}
-
-/**
- *  @brief RNG operator.
- *
- *  Generate number using random seed.
- *
- *  Inputs:
- *  - [0] DESTINATION Destination to write random number to.
- *  - [1] SOURCE Min value.
- *  - [2] SOURCE Max value.
- *
- *  Writes: none
- *
- *  @returns Exit code 0.
- */
-int op_rng(LASMInterpreter* i) {
-    auto& dst = i->next_dest_t();
-    cell_t src1 = i->next_src_t();
-    cell_t src2 = i->next_src_t();
-    if (src1 > src2)
-        throw InvalidArgument(L"Max range should be lower or equal to min range", std::to_wstring(src2), 202u);
-
-    std::uniform_int_distribution<cell_t> dist(src1, src2);
-    dst = dist(i->get_rng());
-    return 0;
-}
-
-/**
  *  @brief ALL operator.
  *
  *  Allocate memory data.
@@ -680,23 +636,23 @@ int op_all(LASMInterpreter* i) {
 Opmap operation_map = {
     {L"INT", op_int},
     {L"SET", op_set},
-    {L"HLT", op_hlt},
-    {L"JMT", op_jmt},
-    {L"JEZ", op_jez},
-    {L"JNZ", op_jnz},
+    {L"HLT", op_hlt}, //
+    {L"JMT", op_jmt}, //
+    {L"JEZ", op_jez}, //
+    {L"JNZ", op_jnz}, //
     {L"ADD", op_add},
     {L"SUB", op_sub},
     {L"MUL", op_mul},
     {L"DIV", op_div},
     {L"MOD", op_mod},
-    {L"CEQ", op_ceq},
-    {L"CNE", op_cne},
-    {L"CLT", op_clt},
-    {L"CMT", op_cmt},
-    {L"CLE", op_cle},
-    {L"CME", op_cme},
-    {L"PSH", op_psh},
-    {L"POP", op_pop},
+    {L"CEQ", op_ceq}, //
+    {L"CNE", op_cne}, //
+    {L"CLT", op_clt}, //
+    {L"CMT", op_cmt}, //
+    {L"CLE", op_cle}, //
+    {L"CME", op_cme}, //
+    {L"PSH", op_psh}, //
+    {L"POP", op_pop}, //
     {L"DDT", op_ddt},
     {L"ARG", op_arg},
     {L"BOR", op_bor},
@@ -707,8 +663,6 @@ Opmap operation_map = {
     {L"BRS", op_brs},
     {L"CAL", op_cal},
     {L"RET", op_ret},
-    {L"RNS", op_rns},
-    {L"RNG", op_rng},
     {L"ALL", op_all}
 };
 

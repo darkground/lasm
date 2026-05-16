@@ -7,12 +7,8 @@
 // Interpreter minor version. Indicates feature set support level.
 #define MINOR_VERSION 0
 // Interpreter patch version. Indicates bug fix support level.
-#define PATCH_VERSION 4
+#define PATCH_VERSION 5
 
-/*
- * Interpreter Cell type.
- * This cell type is used in memory and registers.
- */
 using cell_t = int;
 
 #pragma endregion BUILD_OPTIONS

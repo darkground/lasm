@@ -45,9 +45,7 @@ private:
     int buf_ops = 0;
     size_t prog = 0;
 
-    long long rseed = std::chrono::steady_clock::now().time_since_epoch().count();
     std::chrono::system_clock::time_point start = std::chrono::system_clock::now();
-    std::mt19937 rengine;
 
     Opmap& opset;
     Labmap labels;
@@ -66,10 +64,6 @@ public:
     Frame& frame() { return frames.top(); };
     Memory& mem() { return memory; };
     size_t& pc() { return prog; };
-
-    std::mt19937& get_rng() { return rengine; };
-    long long get_seed() const { return rseed; };
-    void set_seed(long long seed) { rengine.seed(static_cast<unsigned int>(seed)); };
 
     const Token& curr() const;
     const Token& prev(int offs = 0) const;
@@ -103,7 +97,7 @@ public:
     friend class LASMDebugger;
 
     explicit LASMInterpreter(std::wistream& input, ExecutionOptions& opts)
-        : opts(opts), opset(operations), input(input), memory(opts.memory), rengine(static_cast<unsigned int>(rseed)) {
+        : opts(opts), opset(operations), input(input), memory(opts.memory) {
         LASMDebugger::init(this);
         std::signal(SIGINT, LASMInterpreter::siginth);
     }

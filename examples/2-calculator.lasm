@@ -1,0 +1,55 @@
+; Простой калькулятор, который складывает два числа.
+
+ALL 16
+
+DDT prompt_value1 "Введите первое число: "
+DDT prompt_value2 "Введите второе число: "
+DDT answer "Ответ: "
+
+;
+; Первое число.
+;
+
+SET AX prompt_value1
+INT 1 ; вывод промпта
+
+SET AX 0
+SET BX 16
+INT 0 ; вводим число
+
+
+SET AX 0
+INT 2 ; перевод в численный формат
+
+SET FX EX
+
+;
+; Второе число.
+;
+
+SET AX prompt_value2
+INT 1 ; вывод промпта
+
+SET AX 0
+SET BX 16
+INT 0 ; вводим число
+
+
+SET AX 0
+INT 2 ; перевод в численный формат
+
+ADD EX FX
+
+;
+; Вывод ответа.
+;
+
+SET AX LDATA
+SET BX EX
+INT 3
+
+SET AX answer
+INT 1
+
+SET AX LDATA
+INT 1

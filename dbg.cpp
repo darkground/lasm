@@ -259,15 +259,22 @@ std::wstring LASMDebugger::take_command(const std::wstring& prompt) {
  *  @param l Currently viewing line.
  *  @param c Currently executing line.
  *  @param a How much to show around viewing line.
- *  @returns Clamped line view.
  */
-Line LASMDebugger::source_around(Line l, Line c, int a) {
+void LASMDebugger::source_around(Line l, Line c, int a) {
     auto& intr = LASMDebugger::get().intr;
-    Line border = intr->file.size() > a ? intr->file.size() - a : a;
-    Line anchor = std::clamp(l, static_cast<Line>(a) + 1, border);
-    Line max = std::clamp(anchor + a + 1, Line(0), static_cast<Line>(intr->file.size()));
-    Line digits = static_cast<Line>(log10(max)) + 1;
-    for (Line idx = anchor - a; idx <= max; idx++) {
+    Line s = intr->file.size();
+    Line top = l > a ? l - a : 1;
+    Line bottom = l + a <= s ? l + a : s;
+
+    if (l <= a) {
+        bottom = bottom + a - l + 1 > s ? s : bottom + a - l + 1;
+    } else if ((s - l) < a) {
+        top = (a - s + l) > top ? 1 : top - (a - s + l);
+    }
+    
+    Line digits = static_cast<Line>(log10(bottom)) + 1;
+
+    for (Line idx = top; idx <= bottom; idx++) {
         std::wcout << std::setw(digits) << idx;
         if (idx == l) std::wcout << " :";
         else std::wcout << "  ";
@@ -275,22 +282,28 @@ Line LASMDebugger::source_around(Line l, Line c, int a) {
         else std::wcout << "| ";
         std::wcout << intr->file[idx] << std::endl;
     }
-    return anchor;
 }
 
 /**
  *  @brief Show debug memory view around a specified point.
  *  @param p Currently viewing point.
  *  @param a How much to show around viewing point.
- *  @returns Clamped point view.
  */
-size_t LASMDebugger::mem_around(size_t p, int a) {
+void LASMDebugger::mem_around(size_t p, int a) {
     auto& intr = LASMDebugger::get().intr;
-    size_t border = intr->memory.size() > a ? intr->memory.size() - a : a;
-    size_t anchor = std::clamp(p, static_cast<size_t>(a), border);
-    size_t max = std::clamp(anchor + a + 1, size_t(0), intr->memory.size());
-    size_t digits = static_cast<size_t>(log10(max)) + 1;
-    for (size_t idx = anchor - a; idx < max; idx++) {
+    size_t s = intr->memory.size();
+    size_t top = p > a ? p - a : 0;
+    size_t bottom = p + a <= s ? p + a : s;
+    
+    if (p <= a) {
+        bottom = bottom + a - p + 1 > s ? s : bottom + a - p + 1;
+    } else if ((s - p) < a) {
+        top = (a - s + p) > top ? 1 : top - (a - s + p);
+    }
+
+    size_t digits = static_cast<size_t>(log10(bottom)) + 1;
+
+    for (size_t idx = top; idx < bottom; idx++) {
         std::wcout << std::setw(digits) << std::setfill(L'0') << idx;
         if (idx == p) std::wcout << " :";
         else std::wcout << "  ";
@@ -299,5 +312,4 @@ size_t LASMDebugger::mem_around(size_t p, int a) {
         wchar_t wc = (wchar_t)prev;
         std::wcout << "| " << std::setw(8) << std::setfill(L' ') << std::left << prev << std::right << " '" << wrepr(wc) << "'" << std::endl;
     }
-    return anchor;
 }

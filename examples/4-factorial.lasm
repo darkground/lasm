@@ -1,0 +1,47 @@
+; Калькулятор факториала
+
+DDT prompt "Введите число, факториал которого нужно вычислить: "
+DDT answer "Ответ: "
+
+;
+; Ввод числа.
+;
+
+SET AX prompt
+INT 1
+
+SET AX LDATA
+SET BX 0
+INT 0
+
+;
+; Вычисление факториала.
+;
+
+SET AX LDATA
+INT 2
+
+SET AX 1
+SET BX EX
+
+:loop
+
+MUL AX BX
+SUB BX 1
+
+CLE BX 0
+JEZ loop
+
+;
+; Вывод результата.
+;
+
+SET BX AX
+SET AX LDATA
+INT 3
+
+SET AX answer
+INT 1
+
+SET AX LDATA
+INT 1

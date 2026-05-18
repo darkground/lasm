@@ -31,6 +31,6 @@ public:
     static void show_reg();
     static void show_expr();
     static std::wstring take_command(const std::wstring& prompt);
-    static Line source_around(Line p, Line c, int a = 5);
-    static size_t mem_around(size_t p, int a = 5);
+    static void source_around(Line p, Line c, int a = 5);
+    static void mem_around(size_t p, int a = 5);
 };

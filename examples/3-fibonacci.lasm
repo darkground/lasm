@@ -1,0 +1,56 @@
+DDT prompt "Введите количество чисел Фибоначчи: "
+DDT nl "\n"
+
+JMT main
+
+:print
+CLE STKSZ 0
+JNZ end-print
+POP AX
+INT 1
+JMT print
+:end-print
+RET 0
+
+:main
+
+;
+; Вводим число.
+;
+
+CAL print prompt
+
+SET AX LDATA
+SET BX 0
+INT 0
+
+SET AX LDATA
+INT 2
+
+SET HX EX
+
+;
+; Вычисление чисел.
+;
+
+SET EX 0
+SET FX 1
+
+:loop
+SET GX EX
+ADD GX FX
+
+SET AX 3
+SET BX GX
+INT 3
+INT 1
+CAL print nl
+SET EX FX
+SET FX GX
+
+SUB HX 1
+CLE HX 0
+JEZ loop
+
+:end
+HLT 0

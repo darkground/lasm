@@ -57,7 +57,7 @@ int int_input(LASMInterpreter* i) {
 int int_output(LASMInterpreter* i) {
     Register& offs = i->frame()[L"AX"];
     std::wstring ws = i->mem().strread(offs.read_sz());
-    if (!i->options().silent) std::wcout << ws;
+    std::wcout << ws;
     return 0;
 }
 
@@ -287,7 +287,7 @@ Intmap interrupt_map = {
     {8u, int_strfind},
     {9u, int_strlow},
     {10u, int_strup},
-    {17u, int_sleep}
+    {11u, int_sleep}
 };
 
 Intmap LASMInterpreter::interrupts = interrupt_map;

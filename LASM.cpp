@@ -28,25 +28,17 @@ static int help() {
     std::cout << "  -c\tContinue on error" << std::endl;
     std::cout << "  \tSuppresses internal error handling." << std::endl;
     std::cout << "  \tUsage of this is discouraged." << std::endl;
-    std::cout << "  -s\tSilent mode" << std::endl;
-    std::cout << "  \tDisable STDOUT output." << std::endl;
     std::cout << "  -d\tDump after execution" << std::endl;
-    std::cout << "  \tMake core dump to allow for debugging." << std::endl;
-    std::cout << "  -r\tRead-only mode" << std::endl;
-    std::cout << "  \tAllow just read-only operations and interrupts." << std::endl;
+    std::cout << "  \tMake internal state dump to allow for debugging." << std::endl;
     std::cout << "  -b\tDebugger" << std::endl;
     std::cout << "  \tEnable debugger." << std::endl;
     std::cout << " Named inputs:" << std::endl;
     std::cout << "  --input" << std::endl;
     std::cout << "    <filename> string: filename for input" << std::endl;
     std::cout << "  \tFile input." << std::endl;
-    std::cout << "  --memory" << std::endl;
+    std::cout << "  --memory" << std::endl; 
     std::cout << "    <size> unsigned integer: memory size, should be higher than zero" << std::endl;
     std::cout << "  \tChange internal memory size of interpreter." << std::endl;
-    std::cout << "  --depth" << std::endl;
-    std::cout << "    <size> unsigned integer: depth of the stack frame." << std::endl;
-    std::cout << "  \tChange internal stack frame size. Higher values allow for deeper" << std::endl;
-    std::cout << "  \trecursion, but may slightly increase memory usage." << std::endl;
     std::cout << " Switches:" << std::endl;
     std::cout << "  --compact" << std::endl;
     std::cout << "  \tCurrently disables output of zeros when -d is used." << std::endl;
@@ -59,17 +51,11 @@ static int help() {
 static int flags(const char line[], ExecutionOptions& opts) {
     for (int i = 1; line[i] != '\0'; i++) {
         switch (line[i]) {
-        case 's':
-            opts.silent = !opts.silent;
-            break;
         case 'c':
             opts.continueOnError = !opts.continueOnError;
             break;
         case 'd':
             opts.dump = !opts.dump;
-            break;
-        case 'r':
-            opts.secure = !opts.secure;
             break;
         case 'b':
             opts.debugger = !opts.debugger;
@@ -91,15 +77,6 @@ static int named(const char name[], const char value[], ExecutionOptions& opts) 
         try {
             size_t d = std::stoull(sarg);
             opts.memory = d;
-        }
-        catch (std::invalid_argument&) {
-            return usage("invalid argument for --memory (not a number)");
-        }
-    }
-    else if (sname == "--depth") {
-        try {
-            size_t d = std::stoull(sarg);
-            opts.depth = d;
         }
         catch (std::invalid_argument&) {
             return usage("invalid argument for --memory (not a number)");

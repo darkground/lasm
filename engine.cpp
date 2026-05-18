@@ -543,7 +543,6 @@ void LASMInterpreter::dump(const std::wstring detail) const {
     for (auto& r : opts.args) std::wcout << " '" << r << "'";
     std::wcout << std::endl;
     std::wcout << " * Last Data: " << memory.ldata() << std::endl;
-    std::wcout << " * Option silent: " << (opts.silent ? "yes" : "no") << std::endl;
     std::wcout << " * Option continue on error: " << (opts.continueOnError ? "yes" : "no") << std::endl;
     std::wcout << " * Option manual dump: " << (opts.dump ? "yes" : "no") << std::endl;
     std::wcout << " * Loaded operations[" << opset.size() << "]:";
@@ -603,7 +602,6 @@ void LASMInterpreter::dump(const std::wstring detail) const {
  *  @param e Exception to describe.
  */
 int LASMInterpreter::perror(GenericException& e) const {
-    if (opts.silent) return 3;
     const Token* tk = op;
     std::wstringstream wss;
     if (tk) wss << L"Execution error on '" << op->str << L"' (line " << op->line << L", col " << op->col << L"):" << std::endl;

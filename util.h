@@ -8,13 +8,11 @@
  */
 struct ExecutionOptions {
     bool debugger = false;
-    bool silent = false;
     bool continueOnError = false;
     bool dump = false;
-    bool secure = false;
     bool compact = false;
     size_t memory = 512;
-    size_t depth = 128;
+    size_t depth = 256;
     std::optional<std::string> inputFile = std::nullopt;
     std::vector<std::wstring> args;
 };

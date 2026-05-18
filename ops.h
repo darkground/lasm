@@ -636,23 +636,23 @@ int op_all(LASMInterpreter* i) {
 Opmap operation_map = {
     {L"INT", op_int},
     {L"SET", op_set},
-    {L"HLT", op_hlt}, //
-    {L"JMT", op_jmt}, //
-    {L"JEZ", op_jez}, //
-    {L"JNZ", op_jnz}, //
+    {L"HLT", op_hlt},
+    {L"JMT", op_jmt},
+    {L"JEZ", op_jez},
+    {L"JNZ", op_jnz},
     {L"ADD", op_add},
     {L"SUB", op_sub},
     {L"MUL", op_mul},
     {L"DIV", op_div},
     {L"MOD", op_mod},
-    {L"CEQ", op_ceq}, //
-    {L"CNE", op_cne}, //
-    {L"CLT", op_clt}, //
-    {L"CMT", op_cmt}, //
-    {L"CLE", op_cle}, //
-    {L"CME", op_cme}, //
-    {L"PSH", op_psh}, //
-    {L"POP", op_pop}, //
+    {L"CEQ", op_ceq},
+    {L"CNE", op_cne},
+    {L"CLT", op_clt},
+    {L"CMT", op_cmt},
+    {L"CLE", op_cle},
+    {L"CME", op_cme},
+    {L"PSH", op_psh},
+    {L"POP", op_pop},
     {L"DDT", op_ddt},
     {L"ARG", op_arg},
     {L"BOR", op_bor},

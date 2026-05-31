@@ -1,0 +1,50 @@
+; Simple factorial calculator
+
+DDT prompt "Enter number you want to factor: "
+DDT result "Result: "
+
+; End at 43
+
+SET AX prompt ; Point at Mem[0]
+INT 1 ; Print first message
+
+SET AX LDATA ; Point at Mem[43]
+SET BX 0 ; No limits
+INT 0 ; Take user input
+
+; Converting user input in memory from
+; string to integer, so we could use it
+SET AX LDATA ; Point at Mem[43]
+INT 2 ; The result is now in EX
+
+; Checking if user wrote not an integer
+; (INT 2 will write 1 to CE if it is not an integer)
+CEQ CE 1
+JNZ error
+
+SET AX 1 ; Set AX to 1, it will be the resulting number
+SET BX EX ; Copy EX to BX
+
+:loop
+
+MUL AX BX ; AX = AX * BX
+SUB BX 1
+
+CLE BX 0 ; Check if BX <= 0 and if it isn't, do another loop
+JEZ loop
+
+; Now converting number to string to print
+SET BX AX ; Copy final number to BX, so it wouldn't be lost in next step
+SET AX LDATA ; Point to Mem[43]
+INT 3
+
+; Print the text before
+SET AX result
+INT 1
+
+; Printing the number
+SET AX LDATA
+INT 1
+
+:error
+HLT

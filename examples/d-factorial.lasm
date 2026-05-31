@@ -1,4 +1,4 @@
-; Simple factorial calculator
+; Simple factorial calculator - A debugger demo
 
 DDT prompt "Enter number you want to factor: "
 DDT result "Result: "

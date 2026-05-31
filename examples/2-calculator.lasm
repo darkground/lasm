@@ -1,4 +1,4 @@
-; Простой калькулятор, который складывает два числа.
+; Simple calculator with add operation.
 
 ALL 16
 
@@ -7,7 +7,7 @@ DDT prompt_value2 "Введите второе число: "
 DDT answer "Ответ: "
 
 ;
-; Первое число.
+; First number input.
 ;
 
 SET AX prompt_value1
@@ -24,7 +24,7 @@ INT 2 ; перевод в численный формат
 SET FX EX
 
 ;
-; Второе число.
+; Second number input.
 ;
 
 SET AX prompt_value2
@@ -41,7 +41,7 @@ INT 2 ; перевод в численный формат
 ADD EX FX
 
 ;
-; Вывод ответа.
+; Answer output.
 ;
 
 SET AX LDATA

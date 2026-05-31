@@ -1,4 +1,4 @@
-; Простая программа, выводящая на терминал "Привет, мир!".
+; A simple Hello, World program.
 
 DDT hello_message "Привет, мир!"
 

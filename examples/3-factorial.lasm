@@ -1,10 +1,10 @@
-; Калькулятор факториала
+; Factorial calculator.
 
 DDT prompt "Введите число, факториал которого нужно вычислить: "
 DDT answer "Ответ: "
 
 ;
-; Ввод числа.
+; Number input.
 ;
 
 SET AX prompt
@@ -15,7 +15,7 @@ SET BX 0
 INT 0
 
 ;
-; Вычисление факториала.
+; Calculating the factorial.
 ;
 
 SET AX LDATA
@@ -33,7 +33,7 @@ CLE BX 0
 JEZ loop
 
 ;
-; Вывод результата.
+; Answer output.
 ;
 
 SET BX AX
